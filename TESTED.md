@@ -1,0 +1,73 @@
+# Tested
+
+What was run, where and when. If it is not on this page, treat it as a sketch.
+
+## The machine
+
+| | |
+| --- | --- |
+| Blood | 0.0.25, store vintage `#e480e909` |
+| Date | 27 December 2026 |
+| System | Ubuntu 24.04, Linux x86-64, a cloud virtual machine |
+| Processor | Intel Xeon at 2.30 GHz, 4 virtual CPUs |
+| Clang | 18.1.3 |
+
+Not tried: macOS, Windows, Linux arm64, a second machine.
+
+## The templates
+
+Folder: [`templates/code`](templates/code).
+
+| Command | Result |
+| --- | --- |
+| `blood pkg fetch` | `pkg: 1 verified dependencies`. Needed once, before the tests |
+| `blood check` | `ok: check` |
+| `blood test` | `ok listed=0 picked=29 executed=29 passed=29 failed=0 skipped=0 refused=0` |
+| `blood test --seeds 0:200` | The 5 random tests passed on 200 seeds each |
+| `blood test --release` | 21 passed. 8 were refused, because random tests and virtual time run only in Blood's interpreter |
+| `blood lint` | One suggestion, to make `Account` copyable. Left alone on purpose, since an account should not be copied by accident |
+
+## One planted bug per template
+
+A test that cannot fail tells you nothing. So each template was copied, one bug was added, and the tests ran again.
+
+| Template | Planted bug | Caught by |
+| --- | --- | --- |
+| Payments | Compared with the whole payment, not what is left | `ensures`, plain and random tests |
+| Pricing | One unit too much | `ensures`, plain and random tests |
+| Inventory | Reserved units not added | `ensures`, plain and random tests |
+| Orders | Cancel allowed after shipping | Model check |
+| Subscriptions | Cancelled plan not skipped | Test with a declining card |
+| Cart and checkout | Quantity ignored | Two tests |
+| File effects | File opened with truncate | Test that breaks each disk write |
+| Network effects | 20 seconds instead of 200 milliseconds | Virtual time test |
+| Clock effects | `<=` instead of `<` | Edge test |
+| Pagination | Last partial page dropped | Random test |
+| Soft delete | Deleted notes still visible | Plain and random tests |
+| Audit log | Change made before the record | Test with a dead log |
+
+The first bug planted in the file template was not caught, because it turned out to be harmless. The one in the table replaced it. [Guide 06](guides/06-testing-built-in.md#check-that-your-test-can-fail) tells that story.
+
+## The guides
+
+Folder: [`guides/code`](guides/code). Result: `ok listed=0 picked=10 executed=10 passed=10 failed=0 skipped=0 refused=0`
+
+Also run on their own, outside this repository:
+
+| What | Result |
+| --- | --- |
+| A `max` that ignores its second input | Checked and built. Stopped with `ensures_violation`, exit code 101 |
+| Passing zero where `requires n > 0` | Stopped with `requires_violation`, caller blamed, exit code 101 |
+| Adding 2 to a `u8` of 255, release build | Stopped with `integer_overflow`, exit code 101 |
+| Use after move, writing while viewing, returning a local view | Each refused by `blood check` |
+| Using the clock without `needs` | Refused with `service_wiring` |
+| The official pagination example | Failed as intended. 535 rows shrank to 1 in 14 probes |
+| The starter project as WebAssembly | Built for `wasm32-wasip1` and `wasm32-unknown-unknown`. The files were not executed |
+| `blood check` after a one line edit, 569 lines | 25, 22 and 22 ms |
+
+## Never run here
+
+- The benchmarks from Anomaly.
+- Any Rattle code.
+- A live network layer.
+- Anything from the cryptography or TLS packages.
