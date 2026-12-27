@@ -1,6 +1,4 @@
-<!-- Hero banner goes here once made: assets/hero.png, 1600 x 640.
-     Black background, soft red glow behind one bright drop, headline "Blood Playbook",
-     line below "Every template ran. Every claim is labelled." -->
+![Blood Playbook by Umer Amin Durrani. Learn Blood. Check the claims. 10 guides, 12 templates, tested on Blood v0.0.25.](assets/hero.jpg)
 
 # Blood Playbook: learn the Blood programming language
 
