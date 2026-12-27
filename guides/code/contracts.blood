@@ -1,0 +1,31 @@
+namespace guides.contracts
+
+/// `requires` is the caller's duty. `ensures` is this function's duty.
+pub fn split_bill(total: u64, people: u64) -> u64
+    requires people > 0
+    ensures { r => r * people <= total }
+{
+    total / people
+}
+
+/// The larger of two numbers, with a contract tight enough to mean it.
+pub fn max(x: u8, y: u8) -> u8
+    ensures { r => r >= x && r >= y && (r == x || r == y) }
+{
+    if x < y { y } else { x }
+}
+
+/// Always 255. The loose contract accepts it, which is the point.
+pub fn loose_max(x: u8, y: u8) -> u8
+    ensures { r => r >= x && r >= y }
+{
+    let _ = (x, y)
+    255
+}
+
+test "split" { assert split_bill(1000, 3) == 333 }
+
+test "a loose contract accepts a useless answer" {
+    assert loose_max(1, 2) == 255
+    assert max(1, 2) == 2
+}

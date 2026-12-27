@@ -1,0 +1,14 @@
+namespace guides.first
+
+/// How many boxes are needed to ship `items`, with `per_box` in each.
+pub fn boxes(items: u64, per_box: u64) -> u64
+    requires per_box > 0
+{
+    items / per_box + (if items % per_box == 0 { 0 } else { 1 })
+}
+
+test "a half full box is still a box" {
+    assert boxes(10, 5) == 2
+    assert boxes(11, 5) == 3
+    assert boxes(0, 5) == 0
+}

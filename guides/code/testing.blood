@@ -1,0 +1,18 @@
+namespace guides.testing
+
+pub fn page_count(rows: u64) -> u64 { rows / 25 + (if rows % 25 == 0 { 0 } else { 1 }) }
+
+test "all rows fit on the pages" (seed: u64, mut random: std.Tape) {
+    let rows = random.pick(1000)
+    assert page_count(rows) * 25 >= rows
+}
+
+test "the faster replica answers first" {
+    provide { std.tasks.Tasks.Deterministic } {
+        let source = race {
+            { std.tasks.sleep(std.time.millis(40))?; "primary" },
+            { std.tasks.sleep(std.time.millis(10))?; "replica" },
+        }
+        assert source == "replica"
+    }
+}

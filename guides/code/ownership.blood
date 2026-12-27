@@ -1,0 +1,32 @@
+namespace guides.ownership
+
+/// Returns a view into whichever input is longer. Nothing is copied,
+/// and there is no lifetime to write.
+pub fn longer(x: str, y: str) -> view str {
+    if x.len() >= y.len() { x } else { y }
+}
+
+/// `mut` means this function may change the caller's list.
+pub fn add_tag(mut tags: Vec<str>, tag: str) {
+    tags.push(tag.clone())
+}
+
+/// `move` means the caller gives the text away.
+pub fn shout(move text: str) -> str {
+    text.push("!")
+    text
+}
+
+test "a view points back at its input" {
+    assert longer("orbit", "sun") == "orbit"
+}
+
+test "the call site shows who can change what" {
+    let tags: Vec<str> = []
+    add_tag(mut tags, "new")
+    assert tags.len() == 1
+
+    let text = "chai"
+    let loud = shout(move text)
+    assert loud == "chai!"
+}

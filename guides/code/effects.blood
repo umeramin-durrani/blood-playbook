@@ -1,0 +1,42 @@
+namespace guides.effects
+
+/// Reads a file and the clock, and says so. Can fail, and says so.
+pub fn stamp_note(path: str) -> str
+    needs { std.sys.Fs, std.sys.Clock } fails { std.sys.IoError, std.Malformed }
+{
+    let note = std.sys.Fs.read_text(path)?
+    "${std.sys.Clock.now()}: ${note.trim()}"
+}
+
+/// A network call of your own is a service. The name is yours, so the fake is easy.
+pub service Weather {
+    fn degrees(city: str) -> i64 fails { std.NotFound }
+}
+
+pub fn advice(city: str) -> str needs { Weather } {
+    let t = Weather.degrees(city) ?? 25
+    if t >= 35 { "stay in" } else { "go out" }
+}
+
+layer Weather.Hot: Weather {
+    fn degrees(_city: str) -> i64 { 41 }
+}
+
+layer Weather.Offline: Weather {
+    fn degrees(_city: str) -> i64 fails { std.NotFound } { fail std.NotFound {} }
+}
+
+test "no real file and no real clock" {
+    provide { std.sys.MemFs, std.sys.Clock.Fixed } {
+        std.sys.write_text("note.txt", "buy milk\n")?
+        assert stamp_note("note.txt")? == "0: buy milk"
+    }
+}
+
+test "hot day" {
+    provide { Weather.Hot } { assert advice("Karachi") == "stay in" }
+}
+
+test "no signal" {
+    provide { Weather.Offline } { assert advice("Karachi") == "go out" }
+}
