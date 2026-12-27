@@ -93,7 +93,7 @@ If it saved you an evening, a star helps other people find it.
 
 I am Umer Amin Durrani, an AI Technical Project Manager in Karachi, Pakistan. I like new tools, and I like them more once somebody has checked the claims.
 
-[Website](https://umer-amin.vercel.app) · [LinkedIn](https://www.linkedin.com/in/umeramindurrani) · [DEV](https://dev.to/umeramindurrani) · [Hashnode](https://umeramindurrani.hashnode.dev) · [Medium](https://medium.com/@umeramindurrani) · [Rattle Playbook](https://github.com/umeramin-durrani/rattle-playbook)
+[Website](https://umer-amin.vercel.app) · [LinkedIn](https://www.linkedin.com/in/umer-amin-durrani) · [DEV](https://dev.to/umeramindurrani) · [Hashnode](https://umeramindurrani.hashnode.dev) · [Medium](https://medium.com/@umeramindurrani) · [Rattle Playbook](https://github.com/umeramin-durrani/rattle-playbook)
 
 ## Unofficial, and licensed MIT
 
