@@ -1,0 +1,45 @@
+namespace playbook.audit
+
+@derive(Copy, Eq, Show)
+pub struct LogUnavailable {}
+
+/// There is an `append` and nothing else: no edit, no delete.
+pub service AuditLog {
+    fn append(line: str) fails { LogUnavailable }
+}
+
+pub struct Account { pub id: u64, pub frozen: bool }
+
+/// Writes the record first. If the record cannot be written, the account does not change.
+pub fn freeze(mut account: Account, by: str)
+    needs { AuditLog, std.sys.Clock } fails { LogUnavailable }
+{
+    AuditLog.append("${std.sys.Clock.now()} $by freeze ${account.id}")?
+    account.frozen = true
+}
+
+layer AuditLog.Expects(line: str): AuditLog {
+    fn append(got: str) fails { LogUnavailable } {
+        if got != line { fail LogUnavailable {} }
+    }
+}
+
+layer AuditLog.Down: AuditLog {
+    fn append(_line: str) fails { LogUnavailable } { fail LogUnavailable {} }
+}
+
+test "the record names who, what and which account" {
+    provide { AuditLog.Expects("0 sana freeze 42"), std.sys.Clock.Fixed } {
+        let account = Account { id: 42, frozen: false }
+        freeze(mut account, "sana")?
+        assert account.frozen
+    }
+}
+
+test "no record, no change" {
+    provide { AuditLog.Down, std.sys.Clock.Fixed } {
+        let account = Account { id: 42, frozen: false }
+        assert (try freeze(mut account, "sana")) is .Err
+        assert !account.frozen
+    }
+}

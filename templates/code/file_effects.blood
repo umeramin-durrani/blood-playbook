@@ -1,0 +1,43 @@
+namespace playbook.files
+
+/// The signature says it: this function touches files and can fail while doing so.
+pub fn save_report(path: str, text: str) needs { std.sys.Fs } fails { std.sys.IoError } {
+    std.sys.Fs.write_atomic(path, std.bytes.of_str(text))?
+}
+
+/// A missing or unreadable settings file falls back to 25 rows a page.
+pub fn page_size(path: str) -> u64 needs { std.sys.Fs } {
+    let text = std.sys.Fs.read_text(path) ?? ""
+    let size = std.num.parse_u64(text.trim()) ?? 25
+    std.num.clamp(size, 1, 100)
+}
+
+test "a saved report reads back" {
+    provide { std.sys.MemFs } {
+        save_report("report.txt", "42 orders")?
+        assert std.sys.Fs.read_text("report.txt")? == "42 orders"
+    }
+}
+
+test "bad settings fall back to something sane" {
+    provide { std.sys.MemFs } {
+        assert page_size("missing.txt") == 25
+        std.sys.write_text("size.txt", "fifty")?
+        assert page_size("size.txt") == 25
+        std.sys.write_text("size.txt", "0\n")?
+        assert page_size("size.txt") == 1
+    }
+}
+
+test "a failed save keeps the old report, whichever disk write breaks" {
+    for broken in 1..=6u64 {
+        provide { std.sim.SimDisk, std.sys.SimFs, std.sys.Clock.Fixed } {
+            std.sys.Fs.write("/report.txt", b"first")?
+            std.sim.Disk.faults(.{ eio_at: broken, space: 0 })
+            let saved = try save_report("/report.txt", "second")
+            std.sim.Disk.faults(.{ eio_at: 0, space: 0 })
+            let want = if saved is .Ok { "second" } else { "first" }
+            assert std.sys.Fs.read_text("/report.txt")? == want
+        }
+    }
+}

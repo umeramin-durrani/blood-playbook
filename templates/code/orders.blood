@@ -1,0 +1,28 @@
+namespace playbook.orders
+
+@derive(Copy, Eq, Ord, Hash, Show)
+pub enum Status { Placed, Paid, Shipped, Delivered, Cancelled, Refunded }
+
+@derive(Copy, Eq, Ord, Hash, Show)
+pub enum Action { Pay, Ship, Deliver, Cancel }
+
+/// The money and the parcel are tracked beside the status,
+/// so the model can catch a status that disagrees with them.
+@derive(Copy, Eq, Ord, Hash, Show)
+pub struct Order { pub status: Status, pub holds_money: bool, pub parcel_out: bool }
+
+pub fn new_order() -> Order {
+    Order { status: .Placed, holds_money: false, parcel_out: false }
+}
+
+/// `.None` means the action is not allowed from this status.
+pub fn next(o: Order, a: Action) -> Option<Order> {
+    match (o.status, a) {
+        (.Placed, .Pay) => .Some(Order { status: .Paid, holds_money: true, ..o })
+        (.Placed, .Cancel) => .Some(Order { status: .Cancelled, ..o })
+        (.Paid, .Ship) => .Some(Order { status: .Shipped, parcel_out: true, ..o })
+        (.Paid, .Cancel) => .Some(Order { status: .Refunded, holds_money: false, ..o })
+        (.Shipped, .Deliver) => .Some(Order { status: .Delivered, ..o })
+        _ => .None
+    }
+}

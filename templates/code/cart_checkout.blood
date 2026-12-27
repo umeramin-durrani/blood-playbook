@@ -1,0 +1,63 @@
+namespace playbook.cart
+
+pub struct Line { pub sku: str, pub qty: u64, pub unit: u64 }
+
+@derive(Copy, Eq, Show)
+pub struct Receipt { pub lines: u64, pub total: u64 }
+
+@derive(Copy, Eq, Show)
+pub enum CheckoutError { EmptyCart, PriceChanged { shown: u64, now: u64 }, Declined }
+
+/// Whatever takes the money. The real one would call a payment provider.
+pub service Till {
+    fn charge(amount: u64) fails { CheckoutError }
+}
+
+/// The only place a total is computed. Screen, card and receipt all use it.
+pub fn total(cart: [Line]) -> u64 {
+    let sum: u64 = 0
+    for line in cart { sum += line.qty * line.unit }
+    sum
+}
+
+/// `shown` is the total the customer saw. If it moved, nobody is charged.
+pub fn checkout(cart: [Line], shown: u64) -> Receipt
+    needs { Till } fails { CheckoutError }
+    ensures { r => r.total == shown && r.lines > 0 }
+{
+    if cart.len() == 0 { fail .EmptyCart }
+    let now = total(cart)
+    if now != shown { fail .PriceChanged { shown, now } }
+    Till.charge(now)?
+    Receipt { lines: cart.len(), total: now }
+}
+
+/// Accepts exactly one amount, so a wrong charge fails the test.
+layer Till.Expects(amount: u64): Till {
+    fn charge(asked: u64) fails { CheckoutError } {
+        if asked != amount { fail .Declined }
+    }
+}
+
+fn sample() -> Vec<Line> {
+    [Line { sku: "tea", qty: 2, unit: 350 }, Line { sku: "cup", qty: 1, unit: 1200 }]
+}
+
+test "screen, card and receipt agree" {
+    provide { Till.Expects(1900) } {
+        let cart = sample()
+        assert checkout(cart, total(cart))? == Receipt { lines: 2, total: 1900 }
+    }
+}
+
+test "a price that moved stops the charge" {
+    provide { Till.Expects(1900) } {
+        assert (try checkout(sample(), 1800)) == .Err(.PriceChanged { shown: 1800, now: 1900 })
+    }
+}
+
+test "an empty cart cannot check out" {
+    provide { Till.Expects(0) } {
+        assert (try checkout([], 0)) == .Err(.EmptyCart)
+    }
+}

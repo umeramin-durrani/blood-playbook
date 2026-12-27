@@ -1,0 +1,43 @@
+namespace playbook.inventory
+
+@derive(Copy, Eq, Show)
+pub struct Stock { pub available: u64, pub reserved: u64 }
+
+@derive(Copy, Eq, Show)
+pub struct OutOfStock { pub asked: u64, pub available: u64 }
+
+pub fn reserve(s: Stock, qty: u64) -> Stock
+    fails { OutOfStock }
+    requires qty > 0
+    ensures { r => r.available + r.reserved == s.available + s.reserved }
+{
+    if qty > s.available { fail OutOfStock { asked: qty, available: s.available } }
+    Stock { available: s.available - qty, reserved: s.reserved + qty }
+}
+
+pub fn release(s: Stock, qty: u64) -> Stock
+    requires qty <= s.reserved
+    ensures { r => r.available + r.reserved == s.available + s.reserved }
+{
+    Stock { available: s.available + qty, reserved: s.reserved - qty }
+}
+
+test "the last unit sells once" {
+    let one = Stock { available: 1, reserved: 0 }
+    let sold = reserve(one, 1)?
+    assert sold == Stock { available: 0, reserved: 1 }
+    assert (try reserve(sold, 1)) == .Err(OutOfStock { asked: 1, available: 0 })
+}
+
+test "units are never created or lost" (seed: u64, mut random: std.Tape) {
+    let total = random.pick(50)
+    let s = Stock { available: total, reserved: 0 }
+    for _ in 0..random.pick(20) {
+        if random.pick(2) == 0 {
+            s = reserve(s, random.pick(10) + 1) ?? s
+        } else {
+            s = release(s, random.pick(s.reserved + 1))
+        }
+        assert s.available + s.reserved == total
+    }
+}

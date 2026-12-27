@@ -1,0 +1,40 @@
+namespace playbook.orders
+
+@derive(Copy)
+struct Shop { cancel_after_ship: bool }
+
+impl verify.Model<Order, Action> for Shop {
+    fn init(m: Shop, mut out: Vec<Order>) { out.push(new_order()) }
+
+    fn actions(m: Shop, o: Order, mut out: Vec<Action>) {
+        out.push(.Pay)
+        out.push(.Ship)
+        out.push(.Deliver)
+        out.push(.Cancel)
+    }
+
+    fn step(m: Shop, o: Order, a: Action) -> Option<Order> {
+        if m.cancel_after_ship && o.status == .Shipped && a == .Cancel {
+            return .Some(Order { status: .Refunded, holds_money: false, ..o })
+        }
+        next(o, a)
+    }
+
+    fn check(m: Shop, o: Order, mut broken: Vec<verify.FailureId>) {
+        if o.parcel_out && !o.holds_money {
+            broken.push(verify.FailureId.invariant("orders", .Custom("parcel left without money")))
+        }
+    }
+}
+
+test "no parcel is out without the money, in every reachable state" {
+    let model = verify.spec<Shop, Order, Action>(Shop { cancel_after_ship: false })
+    let report = model.try_explore(.{ name: "orders", deadlock: false })
+    assert report.verdict is verify.Proof.Proved { .. }
+}
+
+test "the model catches a cancel that refunds after shipping" {
+    let model = verify.spec<Shop, Order, Action>(Shop { cancel_after_ship: true })
+    let report = model.try_explore(.{ name: "orders", deadlock: false })
+    assert report.verdict is verify.Proof.Violated { .. }
+}

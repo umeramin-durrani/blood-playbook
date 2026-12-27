@@ -1,0 +1,38 @@
+namespace playbook.pagination
+
+@derive(Copy, Eq, Show)
+pub struct Span { pub start: u64, pub end: u64 }
+
+pub fn page_count(rows: u64, size: u64) -> u64
+    requires size > 0
+    ensures { r => (r == 0 && rows == 0) || (r > 0 && (r - 1) * size < rows) }
+{
+    rows / size + (if rows % size == 0 { 0 } else { 1 })
+}
+
+/// Pages count from zero. A page past the end is an empty span, not a crash.
+pub fn page(rows: u64, size: u64, index: u64) -> Span
+    requires size > 0 && size <= 1_000 && index <= 1_000_000_000
+    ensures { r => r.start <= r.end && r.end <= rows }
+{
+    let start = std.num.min(index * size, rows)
+    let end = std.num.min(start + size, rows)
+    Span { start, end }
+}
+
+test "every row appears on exactly one page" (seed: u64, mut random: std.Tape) {
+    let rows = random.pick(500)
+    let size = random.pick(50) + 1
+    let next: u64 = 0
+    for i in 0..page_count(rows, size) {
+        let p = page(rows, size, i)
+        assert p.start == next
+        assert p.end > p.start
+        next = p.end
+    }
+    assert next == rows
+}
+
+test "past the end is empty" {
+    assert page(10, 5, 9) == Span { start: 10, end: 10 }
+}

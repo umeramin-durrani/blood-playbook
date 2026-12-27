@@ -1,0 +1,33 @@
+namespace playbook.payments
+
+/// Amounts are whole minor units (paisa or cents), never floats.
+@derive(Copy, Eq, Show)
+pub struct Payment { pub captured: u64, pub refunded: u64 }
+
+@derive(Copy, Eq, Show)
+pub struct RefundTooLarge { pub asked: u64, pub left: u64 }
+
+pub fn refund(p: Payment, amount: u64) -> Payment
+    fails { RefundTooLarge }
+    requires p.refunded <= p.captured
+    ensures { r => r.captured == p.captured && r.refunded <= r.captured }
+{
+    let left = p.captured - p.refunded
+    if amount > left { fail RefundTooLarge { asked: amount, left } }
+    Payment { captured: p.captured, refunded: p.refunded + amount }
+}
+
+test "a refund above what is left is refused" {
+    let p = Payment { captured: 5000, refunded: 4000 }
+    let answer = try refund(p, 1001)
+    assert answer == .Err(RefundTooLarge { asked: 1001, left: 1000 })
+}
+
+test "many refunds never pass the captured amount" (seed: u64, mut random: std.Tape) {
+    let p = Payment { captured: random.pick(10_000), refunded: 0 }
+    for _ in 0..random.pick(12) {
+        let ask = random.pick(6_000)
+        p = refund(p, ask) ?? p
+        assert p.refunded <= p.captured
+    }
+}

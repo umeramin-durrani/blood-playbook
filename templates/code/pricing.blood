@@ -1,0 +1,31 @@
+namespace playbook.pricing
+
+pub type Percent = u64 where self <= 100
+
+/// Price after a percentage discount, in minor units. The discount rounds down,
+/// so any leftover fraction stays with the shop. Change that rule on purpose, not by accident.
+pub fn after_discount(price: u64, off: Percent) -> u64
+    requires price <= 1_000_000_000_000
+    ensures { r => r <= price }
+{
+    price - price * off / 100
+}
+
+test "known prices" {
+    assert after_discount(1000, 15) == 850
+    assert after_discount(999, 50) == 500
+    assert after_discount(1, 99) == 1
+    assert after_discount(1000, 100) == 0
+}
+
+test "101 percent never becomes a Percent" {
+    assert Percent.check(100) is .Some(_)
+    assert Percent.check(101) is .None
+}
+
+test "a bigger discount never costs more" (seed: u64, mut random: std.Tape) {
+    let price = random.pick(1_000_000)
+    let small = random.pick(100)
+    let big = small + 1
+    assert after_discount(price, Percent(big)) <= after_discount(price, Percent(small))
+}

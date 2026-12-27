@@ -1,0 +1,65 @@
+namespace playbook.subscriptions
+
+@derive(Copy, Eq, Show)
+pub enum Plan { Active, Cancelled }
+
+@derive(Copy, Eq, Show)
+pub struct Subscription { pub plan: Plan, pub price: u64, pub paid_until: u64 }
+
+pub const MONTH: u64 = 30 * 24 * 60 * 60 * 1_000_000_000
+
+@derive(Copy, Eq, Show)
+pub struct CardDeclined {}
+
+/// Whatever takes the money. The real one would call a payment provider.
+pub service Billing {
+    fn charge(amount: u64) fails { CardDeclined }
+}
+
+/// Charges at most once per call, and only when the plan is active and due.
+pub fn renew(s: Subscription) -> Subscription
+    needs { Billing, std.sys.Clock } fails { CardDeclined }
+{
+    if s.plan == .Cancelled { return s }
+    if std.sys.Clock.now() < s.paid_until { return s }
+    Billing.charge(s.price)?
+    Subscription { paid_until: s.paid_until + MONTH, ..s }
+}
+
+pub fn cancel(s: Subscription) -> Subscription
+    ensures { r => r.plan == .Cancelled && r.paid_until == s.paid_until }
+{
+    Subscription { plan: .Cancelled, ..s }
+}
+
+layer Billing.Accepts: Billing {
+    fn charge(_amount: u64) {}
+}
+
+/// In a test this doubles as a trap: any attempt to charge makes `renew` fail.
+layer Billing.Declines: Billing {
+    fn charge(_amount: u64) fails { CardDeclined } { fail CardDeclined {} }
+}
+
+test "a cancelled plan is never charged, even long after it is due" {
+    provide { Billing.Declines, std.sys.Clock.Test } {
+        let s = cancel(Subscription { plan: .Active, price: 900, paid_until: 0 })
+        std.sys.Clock.Test.advance(std.time.nanos(MONTH * 3))
+        assert renew(s)? == s
+    }
+}
+
+test "a paid month is not charged twice" {
+    provide { Billing.Accepts, std.sys.Clock.Test } {
+        let first = renew(Subscription { plan: .Active, price: 900, paid_until: 0 })?
+        assert first.paid_until == MONTH
+        provide { Billing.Declines } { assert renew(first)? == first }
+    }
+}
+
+test "a declined card does not extend the plan" {
+    provide { Billing.Declines, std.sys.Clock.Test } {
+        let s = Subscription { plan: .Active, price: 900, paid_until: 0 }
+        assert (try renew(s)) == .Err(CardDeclined {})
+    }
+}

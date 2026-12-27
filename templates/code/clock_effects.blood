@@ -1,0 +1,26 @@
+namespace playbook.sessions
+
+pub const LIFETIME: u64 = 30 * 60 * 1_000_000_000
+
+@derive(Copy, Eq, Show)
+pub struct Session { pub user: u64, pub expires_at: u64 }
+
+pub fn start(user: u64) -> Session needs { std.sys.Clock } {
+    Session { user, expires_at: std.sys.Clock.now() + LIFETIME }
+}
+
+/// The exact expiry moment already counts as expired.
+pub fn is_live(s: Session) -> bool needs { std.sys.Clock } {
+    std.sys.Clock.now() < s.expires_at
+}
+
+test "a session ends at thirty minutes, not one tick later" {
+    provide { std.sys.Clock.Test } {
+        let s = start(7)
+        assert is_live(s)
+        std.sys.Clock.Test.advance(std.time.nanos(LIFETIME - 1))
+        assert is_live(s)
+        std.sys.Clock.Test.advance(std.time.nanos(1))
+        assert !is_live(s)
+    }
+}
