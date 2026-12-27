@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A bug in Blood itself
+    url: https://github.com/anomalyco/blood/issues
+    about: This playbook is unofficial. Please report language and compiler bugs to the Blood project.

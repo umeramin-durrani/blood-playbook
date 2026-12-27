@@ -1,0 +1,39 @@
+name: Request a template
+description: Suggest an everyday rule that deserves its own template.
+title: "[template] "
+labels: ["template request"]
+body:
+  - type: textarea
+    id: rule
+    attributes:
+      label: The rule, in one sentence
+      placeholder: Two people can never book the same seat.
+    validations:
+      required: true
+  - type: textarea
+    id: story
+    attributes:
+      label: What goes wrong without it?
+      description: A short real or typical story. Please leave out company names and private data.
+    validations:
+      required: true
+  - type: checkboxes
+    id: touches
+    attributes:
+      label: What does it touch?
+      options:
+        - label: Files
+        - label: Network
+        - label: Time
+        - label: Money
+        - label: Nothing outside, only logic
+  - type: dropdown
+    id: help
+    attributes:
+      label: Would you like to write it?
+      options:
+        - I would like to try
+        - I can review it
+        - Just an idea
+    validations:
+      required: true

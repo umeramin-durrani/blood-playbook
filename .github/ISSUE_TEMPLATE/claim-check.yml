@@ -1,0 +1,38 @@
+name: Check a claim
+description: A claim about Blood is wrong, out of date or missing from the claims table.
+title: "[claim] "
+labels: ["claim check"]
+body:
+  - type: textarea
+    id: claim
+    attributes:
+      label: The claim, word for word
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Where did you see it?
+      description: A link to this playbook, the official site, a post or a video.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What evidence do you have?
+      description: A link or your own output. If you measured something, add the Blood version, the machine and the date.
+    validations:
+      required: false
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: What do you think the verdict should be?
+      options:
+        - Ran here
+        - Seen by others
+        - Mixed
+        - Their claim
+        - Too strong
+        - Not sure
+    validations:
+      required: true
