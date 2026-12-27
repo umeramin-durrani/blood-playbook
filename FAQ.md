@@ -60,7 +60,7 @@ Maybe not. Pin the version with a `toolchain` line in `package.blood`, and upgra
 
 ### 15. Did you really run these templates?
 
-Yes. All twelve ran on v0.0.25 on Linux, and 29 tests pass. One bug was planted in each and all twelve were caught. [TESTED.md](TESTED.md) has the machine, the commands and the results.
+Yes. All twelve ran on v0.0.25 on Linux, and their 29 tests pass. The guides add 10 more, so the repository has 39 passing tests. One bug was planted in each and all twelve were caught. [TESTED.md](TESTED.md) has the machine, the commands and the results.
 
 ### 16. Why are the code blocks marked as Rust?
 

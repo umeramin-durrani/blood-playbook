@@ -27,7 +27,7 @@ blood pkg fetch
 blood test
 ```
 
-Expected last line on a first run:
+Expected last line on a first run. These are the 29 template tests. The other 10 live in [`guides/code`](../guides/code), which makes 39 in the repository:
 
 ```text
 ok listed=0 picked=29 executed=29 passed=29 failed=0 skipped=0 refused=0

@@ -14,6 +14,10 @@ What was run, where and when. If it is not on this page, treat it as a sketch.
 
 Not tried: macOS, Windows, Linux arm64, a second machine.
 
+## The count
+
+**39 tests, all passing: 29 for the templates and 10 for the guides.** They live in two folders, so `blood test` prints two results, one per folder.
+
 ## The templates
 
 Folder: [`templates/code`](templates/code).
