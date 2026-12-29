@@ -15,7 +15,7 @@ No promises about dates beyond the routine. The language moves quickly and the p
 - One or two new templates, chosen from [template requests](https://github.com/umeramin-durrani/blood-playbook/issues) and Discussions.
 - A template joins as **Sketch** or as **Ran**. Nothing sits in between.
 
-First in line: retry with a limit, coupon codes, seat booking, rate limits, webhook delivery.
+Planned templates, in order: retry with a limit, coupon codes, seat booking, rate limits, webhook delivery, idempotency keys, safe maps for untrusted keys, refund windows.
 
 ## On every Blood release
 
@@ -38,6 +38,7 @@ First in line: retry with a limit, coupon codes, seat booking, rate limits, webh
 
 ## Later, if it earns its place
 
+- [x] Automatic tests on every push, on Linux x86-64.
 - Automatic runs of all the tests on each new Blood release.
 - A page for product managers on turning acceptance criteria into tests.
 - A plain English changelog of Blood releases.
