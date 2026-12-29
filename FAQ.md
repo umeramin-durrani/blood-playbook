@@ -46,9 +46,9 @@ It visits every reachable state of a small model that you wrote. `Proved` is a r
 
 Rattle refuses to build a contracted function until its promise is proved. Blood builds it and checks the promise while it runs. [Guide 08](guides/08-blood-vs-rattle.md) shows the same function in both.
 
-### 12. Does it run on Windows?
+### 12. Which systems does it run on?
 
-Windows support is experimental. macOS 15 on Apple Silicon and Linux are the main platforms. Intel Macs can only be a target, not a home.
+From our own runs on Blood v0.0.25, 29 December 2026: the 29 template tests and 10 guide tests passed on Linux x86-64, Linux arm64 and macOS arm64, all on GitHub runners. [TESTED.md](TESTED.md) has one row per system with the run links. Windows support is experimental and we have not tried it. Intel Macs can only be a target, not a home.
 
 ### 13. Can I use its cryptography or TLS?
 
