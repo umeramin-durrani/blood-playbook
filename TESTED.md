@@ -12,7 +12,14 @@ What was run, where and when. If it is not on this page, treat it as a sketch.
 | Processor | Intel Xeon at 2.30 GHz, 4 virtual CPUs |
 | Clang | 18.1.3 |
 
-Not tried: macOS, Windows, Linux arm64, a second machine.
+Not tried: macOS, Windows, Linux arm64.
+
+## A second machine: GitHub runner
+
+On 29 December 2026 the same tests ran on a GitHub-hosted `ubuntu-24.04` runner, Blood 0.0.25, Ubuntu clang 18.1.3. Same system family as the first machine, so this checks a fresh install more than a new platform. [Workflow run](https://github.com/umeramin-durrani/blood-playbook/actions/runs/52477322047)
+
+- Templates: `ok listed=0 picked=29 executed=29 passed=29 failed=0 skipped=0 refused=0`
+- Guides: `ok listed=0 picked=10 executed=10 passed=10 failed=0 skipped=0 refused=0`
 
 ## The count
 
