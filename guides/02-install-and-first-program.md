@@ -1,6 +1,6 @@
 # 02. How to install the Blood programming language and run your first program
 
-> Ran on Blood v0.0.25, Ubuntu 24.04, Linux x86-64, 27 December 2026. macOS, Windows and Linux arm64 were not tried for this guide.
+> Ran on Blood v0.0.25, Ubuntu 24.04, Linux x86-64, 27 December 2026. On 29 December 2026 the template and guide tests also passed on GitHub runners for Linux x86-64, Linux arm64 and macOS arm64, see [TESTED.md](../TESTED.md). Windows is experimental and was not tried.
 
 ## Before you start
 
