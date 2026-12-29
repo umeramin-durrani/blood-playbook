@@ -34,4 +34,6 @@ Corrections are the best gift you can bring. New templates are welcome too.
 
 Keep each one to a single topic, say what you ran, and paste the last line of `blood test`. Smaller is easier to say yes to.
 
+Every pull request needs a green Blood tests run. Link the run in the pull request, so a reader can see the result instead of taking it on trust.
+
 Please do not send bugs in Blood itself here. They belong in the [official issues](https://github.com/anomalyco/blood/issues), and security problems go through their [private form](https://github.com/anomalyco/blood/security/advisories/new).
