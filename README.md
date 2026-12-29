@@ -6,6 +6,8 @@
 
 `Unofficial` · `Tested on Blood v0.0.25` · `27 December 2026` · `39 tests passing: 29 templates, 10 guides`
 
+[![Blood tests](https://github.com/umeramin-durrani/blood-playbook/actions/workflows/tests.yml/badge.svg)](https://github.com/umeramin-durrani/blood-playbook/actions/workflows/tests.yml) Linux x86-64
+
 > [!WARNING]
 > **Read this first.** Blood is early pre-alpha. It breaks compatibility with every release and promises none before 1.0. Its ownership checker still accepts some unsafe programs. Contracts are runtime checks, not proofs. Its cryptography and TLS are unaudited. Learn with it, and do not ship it to customers.
 
