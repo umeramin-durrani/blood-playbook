@@ -12,14 +12,19 @@ What was run, where and when. If it is not on this page, treat it as a sketch.
 | Processor | Intel Xeon at 2.30 GHz, 4 virtual CPUs |
 | Clang | 18.1.3 |
 
-Not tried: macOS, Windows, Linux arm64.
+Not tried: Windows.
 
-## A second machine: GitHub runner
+## GitHub runners, one row per system
 
-On 29 December 2026 the same tests ran on a GitHub-hosted `ubuntu-24.04` runner, Blood 0.0.25, Ubuntu clang 18.1.3. Same system family as the first machine, so this checks a fresh install more than a new platform. [Workflow run](https://github.com/umeramin-durrani/blood-playbook/actions/runs/52477322047)
+On 29 December 2026 the same tests ran on GitHub-hosted runners, Blood 0.0.25. The `ubuntu-24.04` runner is the same system family as the first machine, so it checks a fresh install more than a new platform. The macOS job was not picked up by a runner on its first attempt, which is infrastructure, not a test result. On re-run all three systems passed. [macOS run](https://github.com/umeramin-durrani/blood-playbook/actions/runs/52477788086)
 
-- Templates: `ok listed=0 picked=29 executed=29 passed=29 failed=0 skipped=0 refused=0`
-- Guides: `ok listed=0 picked=10 executed=10 passed=10 failed=0 skipped=0 refused=0`
+| System | Clang | Templates | Guides | Run |
+| --- | --- | --- | --- | --- |
+| `ubuntu-24.04`, Linux x86-64 | Ubuntu clang 18.1.3 | `picked=29 passed=29 failed=0` | `picked=10 passed=10 failed=0` | [Run](https://github.com/umeramin-durrani/blood-playbook/actions/runs/52477322047) |
+| `ubuntu-24.04-arm`, Linux arm64 | Ubuntu clang 18.1.3 | `picked=29 passed=29 failed=0` | `picked=10 passed=10 failed=0` | [Run](https://github.com/umeramin-durrani/blood-playbook/actions/runs/52477520329) |
+| `macos-15`, macOS arm64 | Apple clang 17.0.0 | `picked=29 passed=29 failed=0` | `picked=10 passed=10 failed=0` | [Run](https://github.com/umeramin-durrani/blood-playbook/actions/runs/52477788086) |
+
+Full result lines on each system: templates `ok listed=0 picked=29 executed=29 passed=29 failed=0 skipped=0 refused=0`, guides `ok listed=0 picked=10 executed=10 passed=10 failed=0 skipped=0 refused=0`.
 
 ## The count
 
