@@ -57,7 +57,7 @@ $('next').onclick = () => {
 }
 $('share').onclick = async () => {
   const caught = LEVELS.filter((x) => saved[x.id]?.points).length
-  const text = `I caught ${caught} of ${LEVELS.length} bugs in Blood, the new programming language. https://umeramin-durrani.github.io/blood-playbook/play/`
+  const text = `I caught ${caught} of ${LEVELS.length} bugs in Blood, the new programming language. https://catch-the-bug.umeramindurrani.workers.dev/`
   try { await navigator.clipboard.writeText(text); $('share').textContent = 'Copied' } catch { $('share').textContent = 'Copy is blocked here' }
   setTimeout(() => { $('share').textContent = 'Copy my score' }, 1800)
 }
