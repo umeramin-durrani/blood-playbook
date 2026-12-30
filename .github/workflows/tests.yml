@@ -49,3 +49,9 @@ jobs:
           blood pkg fetch
           blood check
           blood test
+
+      - name: Login kit
+        working-directory: play/login
+        run: |
+          blood check
+          blood test
