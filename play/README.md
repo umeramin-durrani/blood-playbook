@@ -1,5 +1,7 @@
 # Catch the Bug
 
+**[Play it](https://catch-the-bug.umeramindurrani.workers.dev/)**
+
 A browser game with 16 short Blood programs. Each one had passing tests until one bug was planted. Below the game there is a login page you can break on purpose.
 
 Unofficial. Blood is early pre-alpha and its cryptography is unaudited. Learn from this and do not put it in front of customers.
@@ -29,7 +31,9 @@ What it does not do: hash or store passwords, send email, protect against many c
 
 ## Run it
 
-Open `index.html`. To check the code yourself:
+Open `index.html`. The live copy is served from this folder by a small Cloudflare Worker, [`worker.js`](worker.js), so a push to `main` updates it within a few minutes.
+
+To check the code yourself:
 
 ```sh
 cd login

@@ -25,6 +25,8 @@ Blood is a general purpose language from Anomaly that compiles to native program
 
 ## Catch the Bug
 
+**[Play it in your browser](https://catch-the-bug.umeramindurrani.workers.dev/).** Nothing to install and no account.
+
 Sixteen short Blood programs, each with one planted bug. Read the rule and tap the line that breaks it. Below the game there is a login page you can break on purpose. The code, the login kit and what was run are in [`play`](play/README.md).
 
 ## Sixty seconds of Blood
