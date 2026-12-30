@@ -23,6 +23,10 @@ Blood is a general purpose language from Anomaly that compiles to native program
 | **Build with agents** | You let a coding agent write and you review | [Agents and Blood](guides/10-agents-and-blood.md), then [the skill](skills/blood-playbook/SKILL.md) |
 | **Claims versus proof** | You saw a big number and want to know if it holds | [The claims table](guides/09-claims-versus-proof.md) |
 
+## Catch the Bug
+
+Sixteen short Blood programs, each with one planted bug. Read the rule and tap the line that breaks it. Below the game there is a login page you can break on purpose. The code, the login kit and what was run are in [`play`](play/README.md).
+
 ## Sixty seconds of Blood
 
 ```rust

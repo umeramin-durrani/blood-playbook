@@ -64,6 +64,16 @@ A test that cannot fail tells you nothing. So each template was copied, one bug 
 
 The first bug planted in the file template was not caught, because it turned out to be harmless. The one in the table replaced it. [Guide 06](guides/06-testing-built-in.md#check-that-your-test-can-fail) tells that story.
 
+## The game and the login kit
+
+Folder: [`play`](play/README.md). Run on 30 December 2026 on Blood 0.0.25, Ubuntu 24.04, Linux x86-64, a cloud virtual machine. These 9 tests are not part of the 39 above.
+
+| What | Result |
+| --- | --- |
+| `blood test` in `play/login` | 9 of 9 passed |
+| 16 planted bugs, one at a time | All 16 caught: 12 in the templates, 4 in the login kit |
+| The login kit as WebAssembly | Built and used in Chromium at desktop and phone sizes. Not tried on a real phone |
+
 ## The guides
 
 Folder: [`guides/code`](guides/code). Result: `ok listed=0 picked=10 executed=10 passed=10 failed=0 skipped=0 refused=0`

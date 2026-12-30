@@ -1,5 +1,10 @@
 # Changelog
 
+## 30 December 2026
+
+- Added [Catch the Bug](play/README.md), a browser game with 16 planted bugs. The tests caught all of them on Blood v0.0.25.
+- Added a login kit for learning: sign up, login message, lockout and reset link. 9 tests pass. It does not hash or store passwords.
+
 ## v1.0.0, 27 December 2026
 
 First release, checked against **Blood v0.0.25**.
