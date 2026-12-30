@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Catch the Bug</title>
+<meta name="claude:search" content="A browser game with 16 short programs in the Blood language, each hiding one planted bug. The player reads a product rule, taps the wrong line, or runs the recorded test for a clue. Below it, a login and sign up demo runs real Blood rules and can be switched to a broken version. Black and bright red, with a drawn beetle.">
+<meta name="description" content="Find the planted bug in real Blood code. 16 levels, nothing to install, and a login demo you can break on purpose. Unofficial.">
+<link rel="canonical" href="https://umeramin-durrani.github.io/blood-playbook/play/">
+<meta property="og:title" content="Catch the Bug">
+<meta property="og:description" content="Find the planted bug in real Blood code. 16 levels, nothing to install.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://umeramin-durrani.github.io/blood-playbook/play/">
+<meta property="og:image" content="https://umeramin-durrani.github.io/blood-playbook/assets/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>
+:root{--bg:#050505;--red:#FF1E2D;--card:#141414;--line:#2b2b2b;--ink:#fff;--soft:#c4bfbf;--deep:#3a070c}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{color-scheme:dark;margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:#fff;text-underline-offset:3px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:1px solid #555;border-radius:10px;background:none;padding:8px 18px;font-weight:700}
+button:hover{border-color:#fff}
+button.go{background:#e3101f;border-color:#e3101f}
+button.go:hover{background:#c50d1a}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.band{padding:clamp(22px,3vw,44px) max(4vw,16px)}
+.in{max-width:1200px;margin:auto}
+.top{background:radial-gradient(70% 130% at 88% 0,#7d0712 0,#2b0408 45%,#050505 80%)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) clamp(120px,24vw,250px);gap:20px;align-items:center}
+h1{font-size:clamp(36px,6vw,60px)}
+.head p{margin-top:12px;max-width:52ch;color:#eee}
+#tray{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:6px;margin-top:24px}
+#tray button{padding:5px 0 3px;min-height:52px;border-radius:8px;background:#0c0c0c;border-color:#3b3b3b;font-size:13px;line-height:1.2;display:grid;justify-items:center;align-content:center;gap:2px}
+#tray svg{width:22px;opacity:.25;filter:grayscale(1)}
+#tray .won svg{opacity:1;filter:none}
+#tray .won{border-color:var(--red)}
+#tray [aria-current=true]{background:#fff;color:#000;border-color:#fff}
+.play{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;align-items:start}
+.rule{font-size:clamp(24px,3vw,34px)}
+.sub{color:var(--soft);margin:6px 0 16px}
+#code{background:var(--card);border-radius:14px;padding:10px 0;overflow-x:auto;font:14px/1.5 "DM Mono",ui-monospace,monospace}
+#code .rows{min-width:max-content}
+#code button{display:block;width:100%;min-height:30px;padding:3px 16px 3px 0;border:0;border-radius:0;text-align:left;font-weight:400;white-space:pre}
+#code button::before{content:attr(data-n);display:inline-block;width:42px;padding-right:14px;text-align:right;color:#8d8787}
+#code button:hover{background:#262626}
+#code button:focus-visible{outline-offset:-3px}
+#code .no{background:#242424;color:#8d8787;text-decoration:line-through}
+#code .hit{background:#b30d19;color:#fff}
+#code .hit::before{color:#fff}
+.k{color:#ff7680}.s{color:#ffd0d3}.c{color:#a39c9c}
+.hit .k,.hit .s,.hit .c{color:#fff}
+.side{display:grid;gap:14px}
+.side h2{font-size:22px}
+.bar{background:#e3101f;border-radius:12px;padding:16px 18px}
+.bar p{margin-top:6px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+pre{margin:0;background:#0c0c0c;border:1px solid var(--line);border-radius:12px;padding:14px;font:13px/1.5 "DM Mono",ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:290px;overflow-y:auto}
+small{font-size:13.5px;color:var(--soft);display:block}
+.lab{background:#8f0b16}
+.labhead{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:end;margin-bottom:22px}
+.lab h2{font-size:clamp(28px,4vw,42px)}
+.labhead p{max-width:58ch;margin-top:10px}
+.switch{display:flex;border:2px solid #fff;border-radius:12px;overflow:hidden}
+.switch button{border:0;border-radius:0}
+.switch [aria-pressed=true]{background:#fff;color:#8f0b16}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.door{background:#0b0b0b;border-radius:18px;padding:22px 20px;display:flex;flex-direction:column;gap:12px}
+.door h3{font-size:22px}
+.door form{display:grid;gap:10px}
+label{font-weight:500;display:grid;gap:4px}
+input{width:100%;height:46px;border-radius:10px;border:1px solid #6a6464;background:#1b1b1b;padding:0 12px;font-size:16px}
+output{display:block;border-radius:10px;padding:11px 13px;background:#1f1f1f;min-height:47px}
+output.ok{background:#fff;color:#000;font-weight:700}
+output.bad{background:var(--deep);border:1px solid var(--red)}
+.door small{margin-top:auto}
+.clock{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:18px}
+.clock b{font:700 20px Manrope,sans-serif;font-variant-numeric:tabular-nums}
+.clock button{border-color:#fff}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.facts h2{font-size:20px;margin-bottom:8px}
+.facts p{color:var(--soft)}
+footer{border-top:1px solid var(--line);margin-top:34px;padding-top:18px;color:var(--soft);display:flex;flex-wrap:wrap;gap:8px 22px}
+@media(max-width:860px){.play,.doors,.facts{grid-template-columns:minmax(0,1fr)}#tray{grid-template-columns:repeat(8,minmax(0,1fr))}.doors{max-width:560px}}
+@media(max-width:480px){.head{grid-template-columns:minmax(0,1fr) 96px;gap:8px}#code{font-size:13px;margin-inline:-16px;border-radius:0}#code button{min-height:34px}}
+@media(prefers-reduced-motion:no-preference){.legs{animation:w .5s steps(2) 6}@keyframes w{50%{transform:rotate(3deg)}}.legs{transform-origin:100px 105px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bug" viewBox="0 0 200 200">
+<g class="legs" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M58 88 30 74 16 88M54 114H24L10 130M60 140 36 156 32 178M142 88l28-14 14 14M146 114h30l14 16M140 140l24 16 4 22"/><path d="M84 44C78 26 64 18 52 20M116 44c6-18 20-26 32-24"/></g>
+<path d="M68 66a32 30 0 0 1 64 0z" fill="#fff"/><circle cx="86" cy="54" r="5" fill="#050505"/><circle cx="114" cy="54" r="5" fill="#050505"/>
+<path d="M100 66c36 0 52 28 52 58 0 34-24 60-52 60s-52-26-52-60c0-30 16-58 52-58z" fill="#FF1E2D"/>
+<path d="M100 66c36 0 52 28 52 58 0 34-24 60-52 60z" fill="#b90d1a"/>
+<path d="M100 66v118" stroke="#050505" stroke-width="5"/><g fill="#050505"><circle cx="76" cy="102" r="10"/><circle cx="124" cy="102" r="10"/><circle cx="72" cy="140" r="8"/><circle cx="128" cy="140" r="8"/></g>
+<path d="M66 90c5-9 12-14 20-16" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".75"/></symbol></svg>
+
+<header class="band top"><div class="in">
+<div class="head"><div><h1>Catch the Bug</h1><p>Every program below had passing tests until one bug was planted in it. Read the rule, then tap the line that breaks it.</p></div>
+<svg viewBox="0 0 200 200" aria-hidden="true"><use href="#bug"/></svg></div>
+<nav id="tray" aria-label="Levels"></nav></div></header>
+
+<main>
+<section class="band"><div class="in play">
+<div><h2 class="rule" id="rule"></h2><p class="sub" id="sub"></p><div id="code"><div class="rows"></div></div></div>
+<div class="side">
+<div class="bar" id="verdict" role="status"><h2 id="vt"></h2><p id="vp"></p></div>
+<div class="row"><button class="go" id="run">Run the test</button><button id="show">Show me the bug</button><button class="go" id="next" hidden>Next bug</button></div>
+<div id="fixbox" hidden><small>The line that passed the tests</small><pre id="fix"></pre></div>
+<div id="outbox" hidden><p id="saw"></p><small style="margin:8px 0 6px">What Blood printed. Recorded from a real run on v0.0.25, shortened to the failures.</small><pre id="out" tabindex="0"></pre></div>
+<div class="row" style="align-items:center"><b id="score"></b><button id="share">Copy my score</button></div>
+<small>3 points without help, 2 after running the test, 1 after a wrong tap.</small>
+</div></div></section>
+
+<section class="band lab"><div class="in">
+<div class="labhead"><div><h2>Now break a login page</h2><p>These three doors ask real Blood code what to do. It was compiled to WebAssembly and it runs inside this page. Switch to the broken rules and try to get in.</p></div>
+<div class="switch" role="group" aria-label="Which rules to use"><button id="good" aria-pressed="true">Tested rules</button><button id="bad" aria-pressed="false">Broken rules</button></div></div>
+<div class="doors">
+<article class="door"><h3>Sign up</h3><form id="fs" autocomplete="off"><label>Email<input id="se" value="Sana@Example.com" autocapitalize="off" spellcheck="false"></label><label>Made up password<input id="sp" value="chai and samosa" autocomplete="off" spellcheck="false"></label><button class="go">Create account</button></form><output id="so">Sana already has an account. Try to open a second one.</output><small id="sl"></small></article>
+<article class="door"><h3>Log in</h3><form id="fl" autocomplete="off"><label>Email<input id="le" value="sana@example.com" autocapitalize="off" spellcheck="false"></label><label>Made up password<input id="lp" value="wrong guess" autocomplete="off" spellcheck="false"></label><button class="go">Log in</button></form><output id="lo">Guess wrong five times. Then try the real one.</output><small>The real password is chai and samosa. Or try an email nobody has.</small></article>
+<article class="door"><h3>Reset link</h3><p>Sana asked for a new password. This is the link in the email.</p><button class="go" id="ru">Open the link</button><button id="rn">Send a new link</button><output id="ro">Open it twice, or wait too long.</output><small id="rl"></small></article>
+</div>
+<div class="clock"><span>Clock on this page</span><b id="ck"></b><button id="t1">Skip 1 minute</button><button id="t15">Skip 15 minutes</button><button id="t0">Start over</button></div>
+</div></section>
+
+<section class="band"><div class="in">
+<div class="facts">
+<div><h2>What is real</h2><p>All 16 bugs were planted in tested Blood code, and the tests caught each one. The output you see was saved from those runs. The three doors run live.</p></div>
+<div><h2>What is not</h2><p>The game does not compile Blood in your browser. The login demo keeps its accounts in this page only, and it compares plain text. It does not store or protect passwords.</p></div>
+<div><h2>Before you copy it</h2><p>Blood is early pre alpha and its cryptography is unaudited. Learn from these rules. Do not put them in front of real customers.</p></div>
+</div>
+<footer><span>Made by <a href="https://umer-amin.vercel.app">Umer Amin Durrani</a> in Karachi</span><a href="https://github.com/umeramin-durrani/blood-playbook">Blood Playbook on GitHub</a><span>Unofficial. Not connected to Anomaly or OpenCode.</span></footer>
+</div></section>
+</main>
+<script src="levels.js"></script>
+<script src="login-wasm.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
