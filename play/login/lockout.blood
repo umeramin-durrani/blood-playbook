@@ -1,0 +1,61 @@
+namespace loginkit.lockout
+
+pub const MAX_WRONG: u32 = 5
+/// Fifteen minutes, in seconds.
+pub const LOCK_FOR: u64 = 15 * 60
+
+@derive(Copy, Eq, Show)
+pub struct Door { pub wrong: u32, pub locked_until: u64 }
+
+@derive(Copy, Eq, Show)
+pub enum Answer { Welcome, Refused, Locked }
+
+@derive(Copy, Eq, Show)
+pub struct Try { pub door: Door, pub answer: Answer }
+
+pub fn fresh() -> Door { Door { wrong: 0, locked_until: 0 } }
+
+/// While the door is locked, even the right password is turned away.
+pub fn attempt(d: Door, password_ok: bool, now: u64) -> Try
+    requires d.wrong < MAX_WRONG && now <= 1_000_000_000_000
+    ensures { r => r.door.wrong < MAX_WRONG }
+{
+    if now < d.locked_until { return Try { door: d, answer: .Locked } }
+    if password_ok { return Try { door: fresh(), answer: .Welcome } }
+    let wrong = d.wrong + 1
+    if wrong == MAX_WRONG {
+        return Try { door: Door { wrong: 0, locked_until: now + LOCK_FOR }, answer: .Locked }
+    }
+    Try { door: Door { wrong, locked_until: 0 }, answer: .Refused }
+}
+
+test "the fifth wrong password locks the door" {
+    let d = fresh()
+    for _ in 0..4 {
+        let t = attempt(d, false, 100)
+        assert t.answer == .Refused
+        d = t.door
+    }
+    let fifth = attempt(d, false, 100)
+    assert fifth.answer == .Locked
+    assert attempt(fifth.door, true, 100 + LOCK_FOR - 1).answer == .Locked
+    assert attempt(fifth.door, true, 100 + LOCK_FOR).answer == .Welcome
+}
+
+test "a good login clears the old mistakes" {
+    let d = attempt(Door { wrong: 4, locked_until: 0 }, true, 100).door
+    assert attempt(d, false, 101).answer == .Refused
+}
+
+test "nobody gets more than five guesses in fifteen minutes" (seed: u64, mut random: std.Tape) {
+    let d = fresh()
+    let now: u64 = 0
+    let guesses: u64 = 0
+    for _ in 0..random.pick(40) {
+        now += random.pick(20)
+        if now >= LOCK_FOR { break }
+        if now >= d.locked_until { guesses += 1 }
+        d = attempt(d, false, now).door
+        assert guesses <= 5
+    }
+}

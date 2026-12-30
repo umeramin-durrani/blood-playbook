@@ -1,0 +1,33 @@
+namespace loginkit.signup
+
+pub const MIN_PASSWORD: u64 = 12
+
+@derive(Copy, Eq, Show)
+pub enum Problem { NotAnEmail, EmailTaken, PasswordTooShort }
+
+/// One person, one spelling. Spaces and capital letters do not make a new account.
+pub fn tidy(email: str) -> str { email.trim().lower() }
+
+pub fn sign_up(mut accounts: Vec<str>, email: str, password: str)
+    fails { Problem }
+{
+    let address = tidy(email)
+    if !address.contains("@") { fail Problem.NotAnEmail }
+    if accounts.contains(address) { fail Problem.EmailTaken }
+    if password.len < MIN_PASSWORD { fail Problem.PasswordTooShort }
+    accounts.push(address)
+}
+
+test "capital letters do not open a second account" {
+    let accounts: Vec<str> = []
+    sign_up(mut accounts, "sana@example.com", "chai and samosa")?
+    let again = try sign_up(mut accounts, " Sana@Example.com ", "chai and samosa")
+    assert again == .Err(Problem.EmailTaken)
+    assert accounts.len() == 1
+}
+
+test "a short password opens nothing" {
+    let accounts: Vec<str> = []
+    assert (try sign_up(mut accounts, "sana@example.com", "chai")) == .Err(Problem.PasswordTooShort)
+    assert accounts.len() == 0
+}

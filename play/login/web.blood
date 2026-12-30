@@ -1,0 +1,56 @@
+/// The door between the demo page and the rules. The page sends numbers and text, the rules decide.
+namespace loginkit.web
+
+/// Answer in the top bits, wrong tries in the next, the unlock time in the low 40.
+@export("login_attempt")
+pub fn login_attempt(wrong: u32, locked_until: u64, password_ok: bool, now: u64) -> u64 {
+    let t = loginkit.lockout.attempt(loginkit.lockout.Door { wrong, locked_until }, password_ok, now)
+    let code: u64 = match t.answer { .Welcome => 0, .Refused => 1, .Locked => 2 }
+    code << 48 | t.door.wrong.to_u64() << 40 | t.door.locked_until
+}
+
+/// 0 works, 1 already used, 2 too old.
+@export("reset_use")
+pub fn reset_use(made_at: u64, used: bool, now: u64) -> u32 {
+    match try loginkit.reset.use_link(loginkit.reset.Link { made_at, used }, now) {
+        .Ok(_) => 0
+        .Err(.AlreadyUsed) => 1
+        .Err(.TooOld) => 2
+    }
+}
+
+/// 0 fine, 1 not an email, 2 taken, 3 password too short, 4 unreadable text. `taken` has one address per line.
+@export("sign_up_check")
+pub fn sign_up_check(taken: [u8], email: [u8], password: [u8]) -> u32 {
+    let list = std.text.from_utf8_slice(taken) catch { _ => return 4 }
+    let address = std.text.from_utf8_slice(email) catch { _ => return 4 }
+    let secret = std.text.from_utf8_slice(password) catch { _ => return 4 }
+    let accounts = std.text.split(list, "\n")
+    match try loginkit.signup.sign_up(mut accounts, address, secret) {
+        .Ok(_) => 0
+        .Err(.NotAnEmail) => 1
+        .Err(.EmailTaken) => 2
+        .Err(.PasswordTooShort) => 3
+    }
+}
+
+/// Writes the sentence for the screen into `out` and returns its length.
+@export("login_says")
+pub fn login_says(account_exists: bool, password_ok: bool, mut out: [u8]) -> u64 {
+    let found: Option<loginkit.message.Account> =
+        if account_exists { .Some(loginkit.message.Account { password_ok }) } else { .None }
+    let text = loginkit.message.login_message(found)
+    let bytes: [u8] = text
+    let _ = std.slice.copy_bytes(mut out, bytes)
+    text.len
+}
+
+/// Keeps every door in the WebAssembly file. A library built from one function holds only what it calls.
+@export("login_root")
+pub fn root(flag: u32) -> u64 {
+    if flag != 0x424c { return 0 }
+    let none: [u8; 1] = [0u8]
+    let out: [u8; 1] = [0u8]
+    login_attempt(0, 0, true, 0) + reset_use(0, false, 0).to_u64()
+        + sign_up_check(none, none, none).to_u64() + login_says(false, false, mut out)
+}

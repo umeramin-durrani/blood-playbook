@@ -1,0 +1,33 @@
+namespace loginkit.reset
+
+/// Thirty minutes, in seconds.
+pub const LIFETIME: u64 = 30 * 60
+
+@derive(Copy, Eq, Show)
+pub struct Link { pub made_at: u64, pub used: bool }
+
+@derive(Copy, Eq, Show)
+pub enum Refusal { AlreadyUsed, TooOld }
+
+/// Hands back the link marked as used. Save that one, or the link works again.
+pub fn use_link(l: Link, now: u64) -> Link
+    fails { Refusal }
+    requires l.made_at <= now
+    ensures { r => r.used }
+{
+    if l.used { fail Refusal.AlreadyUsed }
+    if now - l.made_at >= LIFETIME { fail Refusal.TooOld }
+    Link { used: true, ..l }
+}
+
+test "a reset link works once" {
+    let l = Link { made_at: 100, used: false }
+    let after = use_link(l, 160)?
+    assert (try use_link(after, 161)) == .Err(Refusal.AlreadyUsed)
+}
+
+test "a reset link dies at thirty minutes" {
+    let l = Link { made_at: 100, used: false }
+    assert (try use_link(l, 100 + LIFETIME - 1)) is .Ok(_)
+    assert (try use_link(l, 100 + LIFETIME)) == .Err(Refusal.TooOld)
+}

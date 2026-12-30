@@ -1,0 +1,22 @@
+namespace loginkit.message
+
+@derive(Copy, Eq, Show)
+pub struct Account { pub password_ok: bool }
+
+/// A stranger should not learn which emails have an account.
+pub fn login_message(found: Option<Account>) -> str {
+    match found {
+        .Some(a) => if a.password_ok { "Welcome back" } else { "Email or password is wrong" }
+        .None => "Email or password is wrong"
+    }
+}
+
+test "a wrong password and an unknown email sound the same" {
+    let wrong = login_message(.Some(Account { password_ok: false }))
+    let unknown = login_message(.None)
+    assert wrong == unknown
+}
+
+test "the right password is welcomed" {
+    assert login_message(.Some(Account { password_ok: true })) == "Welcome back"
+}
