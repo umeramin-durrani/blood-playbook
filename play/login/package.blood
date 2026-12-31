@@ -2,5 +2,5 @@ Package {
     name: "loginkit"
     version: "0.1.0"
     ffi: Ffi { symbols: ["login_attempt", "reset_use", "sign_up_check", "login_says", "login_root"] }
-    toolchain: "0.0.25"
+    toolchain: "0.0.28"
 }
