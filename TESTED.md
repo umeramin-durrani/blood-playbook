@@ -91,9 +91,14 @@ Also run on their own, outside this repository:
 | The starter project as WebAssembly | Built for `wasm32-wasip1` and `wasm32-unknown-unknown`. The files were not executed |
 | `blood check` after a one line edit, 569 lines | 25, 22 and 22 ms |
 
+## Newer releases, not yet run
+
+Blood v0.0.26, v0.0.27 and v0.0.28 are out. Their notes were read on 31 December 2026 and are summarised in [releases](releases/README.md). Our tests have not run on any of them yet. Until the workflow pin moves to v0.0.28 and the run finishes, every **Ran** label in this playbook means v0.0.25 only. If the retest fails, the failing parts get labelled **Broken on latest** here, with the real output. Tests will not be loosened to turn a run green.
+
 ## Never run here
 
 - The benchmarks from Anomaly.
 - Any Rattle code.
 - A live network layer.
 - Anything from the cryptography or TLS packages.
+
