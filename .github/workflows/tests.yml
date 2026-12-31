@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 env:
-  BLOOD_VERSION: "0.0.25"
+  BLOOD_VERSION: "0.0.28"
 
 jobs:
   test:
