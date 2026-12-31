@@ -80,6 +80,7 @@ blood test
 ## Honesty box
 
 - **Ran** means it compiled and its tests passed on Blood v0.0.25, on one Linux x86-64 machine, on 27 December 2026. The details are in [TESTED.md](TESTED.md).
+- Blood v0.0.26, v0.0.27 and v0.0.28 are out. We read the notes and summarised them in [releases](releases/README.md). We have not run our tests on them yet, so **Ran** still means v0.0.25 until the retest lands.
 - Each template had one bug planted in it, and the tests had to catch it. All twelve were caught.
 - Passing tests are evidence, not proof. Every template says what it leaves open.
 - Speed numbers always name who measured them, on which version. We have not tested speed ourselves, apart from one small check time.
@@ -108,3 +109,4 @@ I am Umer Amin Durrani, an AI Technical Project Manager in Karachi, Pakistan. I 
 This is an independent community project. Anomaly and OpenCode did not make it, review it or endorse it. Their names appear only to say what this is about. For the language itself, go to [blood-lang.org](https://blood-lang.org) and [anomalyco/blood](https://github.com/anomalyco/blood).
 
 The playbook is under the [MIT licence](LICENSE). Credits for quoted material are in [ATTRIBUTION.md](ATTRIBUTION.md).
+
