@@ -91,9 +91,11 @@ Also run on their own, outside this repository:
 | The starter project as WebAssembly | Built for `wasm32-wasip1` and `wasm32-unknown-unknown`. The files were not executed |
 | `blood check` after a one line edit, 569 lines | 25, 22 and 22 ms |
 
-## Newer releases, not yet run
+## Blood v0.0.28 retest
 
-Blood v0.0.26, v0.0.27 and v0.0.28 are out. Their notes were read on 31 December 2026 and are summarised in [releases](releases/README.md). Our tests have not run on any of them yet. Until the workflow pin moves to v0.0.28 and the run finishes, every **Ran** label in this playbook means v0.0.25 only. If the retest fails, the failing parts get labelled **Broken on latest** here, with the real output. Tests will not be loosened to turn a run green.
+On 31 December 2026 the full test suite ran on Blood v0.0.28 on GitHub-hosted runners, all three systems green: templates 29 of 29, guides 10 of 10 and the login kit 9 of 9 on `ubuntu-24.04`, `ubuntu-24.04-arm` and `macos-15`. [Run](https://github.com/umeramin-durrani/blood-playbook/actions/runs/52931512025)
+
+Earlier results above stay as history: the first machine and the 29 December runner rows were Blood v0.0.25, and the game and login kit were first run on v0.0.25 on 30 December. From 31 December, every **Ran** label in this playbook means v0.0.28. Blood v0.0.26 and v0.0.27 were read and summarised in [releases](releases/README.md) but never run here; the retest went straight to the newest, v0.0.28.
 
 ## Never run here
 

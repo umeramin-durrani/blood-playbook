@@ -2,7 +2,7 @@
 
 ## 31 December 2026
 
-- Blood v0.0.26, v0.0.27 and v0.0.28 are out. Added [release notes in plain English](releases/README.md) explaining all three. Everything here still says tested on v0.0.25, because the retest on v0.0.28 has not run yet.
+- Blood v0.0.26, v0.0.27 and v0.0.28 are out. Added [release notes in plain English](releases/README.md) explaining all three. Retested on v0.0.28 the same day: templates 29 of 29, guides 10 of 10 and login kit 9 of 9 passed on Linux x86-64, Linux arm64 and macOS arm64. [The run](https://github.com/umeramin-durrani/blood-playbook/actions/runs/52931512025). Tested-on claims now say v0.0.28; v0.0.25 stays as history.
 
 ## 30 December 2026
 

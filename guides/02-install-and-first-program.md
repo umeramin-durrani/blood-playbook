@@ -109,7 +109,7 @@ blood rewrite --to 0.0.26 --from 0.0.25
 blood rewrite --to 0.0.26 --from 0.0.25 --apply
 ```
 
-Repeat for 0.0.27 and 0.0.28, and run your tests after each step. Our own retest on v0.0.28 is still pending, so this playbook makes no claim about it yet.
+Repeat for 0.0.27 and 0.0.28, and run your tests after each step. Our own retest on v0.0.28 passed on 31 December 2026 on Linux x86-64, Linux arm64 and macOS arm64: templates 29 of 29, guides 10 of 10, login kit 9 of 9. [The run](https://github.com/umeramin-durrani/blood-playbook/actions/runs/52931512025). The install steps above still show v0.0.25 because that is what this guide walked through; the pins in the code folders now say 0.0.28.
 
 ## Step 6. Pin the version in the project
 

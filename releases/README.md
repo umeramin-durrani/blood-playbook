@@ -4,7 +4,7 @@ Blood ships fast and breaks things on purpose. No compatibility is promised befo
 
 ## Where this playbook stands
 
-Everything in this playbook was run on **Blood v0.0.25**. Three newer releases are out: v0.0.26, v0.0.27 and v0.0.28. We have read their notes. We have not run our tests on them yet, so nothing here claims v0.0.28 works. When the retest runs, [TESTED.md](../TESTED.md) gets the real result, pass or fail.
+Everything in this playbook was first run on **Blood v0.0.25**. Three newer releases followed: v0.0.26, v0.0.27 and v0.0.28. We read their notes, then retested on the newest: on 31 December 2026 the full suite passed on v0.0.28 on Linux x86-64, Linux arm64 and macOS arm64, templates 29 of 29, guides 10 of 10, login kit 9 of 9. [The run](https://github.com/umeramin-durrani/blood-playbook/actions/runs/52931512025). v0.0.26 and v0.0.27 were never run here. [TESTED.md](../TESTED.md) has the details.
 
 ## The three newest, briefly
 
