@@ -99,6 +99,18 @@ Four small things to notice:
 
 The official advice is to use `blood test` while you work, then `blood check` and `blood lint` once at the end.
 
+## Newer versions exist
+
+This guide pins v0.0.25 because that is what we ran. Blood v0.0.26, v0.0.27 and v0.0.28 are out, and each one breaks things on purpose. Do not just change the pin and hope. Read [the release summary](../releases/README.md), then use the migration tool the official notes describe, one version at a time:
+
+```sh
+blood pkg update
+blood rewrite --to 0.0.26 --from 0.0.25
+blood rewrite --to 0.0.26 --from 0.0.25 --apply
+```
+
+Repeat for 0.0.27 and 0.0.28, and run your tests after each step. Our own retest on v0.0.28 is still pending, so this playbook makes no claim about it yet.
+
 ## Step 6. Pin the version in the project
 
 Add a `toolchain` line to `package.blood`:
@@ -127,3 +139,4 @@ A new release can refuse code that worked yesterday. The pin keeps that surprise
 Next: [Ownership without lifetimes](03-no-lifetimes-no-gc.md)
 
 *Written by [Umer Amin Durrani](https://umer-amin.vercel.app). More from me on [LinkedIn](https://www.linkedin.com/in/umer-amin-durrani), [DEV](https://dev.to/umeramindurrani), [Hashnode](https://umeramindurrani.hashnode.dev) and [Medium](https://medium.com/@umeramindurrani).*
+
