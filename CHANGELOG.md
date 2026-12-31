@@ -1,5 +1,9 @@
 # Changelog
 
+## 31 December 2026
+
+- Blood v0.0.26, v0.0.27 and v0.0.28 are out. Added [release notes in plain English](releases/README.md) explaining all three. Everything here still says tested on v0.0.25, because the retest on v0.0.28 has not run yet.
+
 ## 30 December 2026
 
 - Added [Catch the Bug](play/README.md), a browser game with 16 planted bugs. The tests caught all of them on Blood v0.0.25.
@@ -16,3 +20,4 @@ First release, checked against **Blood v0.0.25**.
 - FAQ, roadmap, contributing rules and issue forms.
 
 Known limits: one Linux x86-64 machine, no live network layer, no speed tests of our own.
+
