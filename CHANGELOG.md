@@ -2,7 +2,7 @@
 
 ## 2 January 2027
 
-- Blood v0.0.29 and v0.0.30 are out. Added [release notes in plain English](releases/README.md) explaining both. Package pins moved to 0.0.30 and the lock was regenerated with Blood's own tool. Locally on Linux x86-64 the full suite passed: templates 29 of 29, guides 10 of 10, login kit 9 of 9. The three-system GitHub run is still pending, so tested-on claims still say v0.0.28 until it is green. v0.0.29 was read but never run here.
+- Blood v0.0.29 and v0.0.30 are out. Added [release notes in plain English](releases/README.md) explaining both. Package pins moved to 0.0.30 and the lock was regenerated with Blood's own tool. Locally on Linux x86-64 the full suite passed, then the three-system GitHub run went green the same day: templates 29 of 29, guides 10 of 10, login kit 9 of 9 on Linux x86-64, Linux arm64 and macOS arm64. [The run](https://github.com/umeramin-durrani/blood-playbook/actions/runs/53262703808). Tested-on claims now say v0.0.30; v0.0.28 stays as history. v0.0.29 was read but never run here.
 
 ## 31 December 2026
 

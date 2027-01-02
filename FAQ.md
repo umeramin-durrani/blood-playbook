@@ -48,7 +48,7 @@ Rattle refuses to build a contracted function until its promise is proved. Blood
 
 ### 12. Which systems does it run on?
 
-From our own runs on Blood v0.0.28, 31 December 2026: the 29 template tests, 10 guide tests and 9 login kit tests passed on Linux x86-64, Linux arm64 and macOS arm64, all on GitHub runners. [The run](https://github.com/umeramin-durrani/blood-playbook/actions/runs/52931512025). Earlier, on v0.0.25 on 29 December, the template and guide tests passed on the same three systems. [TESTED.md](TESTED.md) has one row per system with the run links. Windows support is experimental and we have not tried it. Intel Macs can only be a target, not a home.
+From our own runs on Blood v0.0.30, 2 January 2027: the 29 template tests, 10 guide tests and 9 login kit tests passed on Linux x86-64, Linux arm64 and macOS arm64, all on GitHub runners. [The run](https://github.com/umeramin-durrani/blood-playbook/actions/runs/53262703808). Earlier, on v0.0.28 on 31 December 2026 and on v0.0.25 on 29 December, the tests passed on the same three systems. [TESTED.md](TESTED.md) has one row per system with the run links. Windows support is experimental and we have not tried it. Intel Macs can only be a target, not a home.
 
 ### 13. Can I use its cryptography or TLS?
 
@@ -60,7 +60,7 @@ Maybe not. Pin the version with a `toolchain` line in `package.blood`, and upgra
 
 ### 15. Did you really run these templates?
 
-Yes. All twelve ran on v0.0.28 on Linux x86-64, Linux arm64 and macOS arm64 on 31 December 2026, and their 29 tests pass on each. They first ran on v0.0.25 on 27 December. The guides add 10 more, so the repository has 39 passing tests. One bug was planted in each and all twelve were caught. [TESTED.md](TESTED.md) has the machine, the commands and the results.
+Yes. All twelve ran on v0.0.30 on Linux x86-64, Linux arm64 and macOS arm64 on 2 January 2027, and their 29 tests pass on each. They first ran on v0.0.25 on 27 December and were retested on v0.0.28 on 31 December 2026. The guides add 10 more, so the repository has 39 passing tests. One bug was planted in each and all twelve were caught. [TESTED.md](TESTED.md) has the machine, the commands and the results.
 
 ### 16. Why are the code blocks marked as Rust?
 

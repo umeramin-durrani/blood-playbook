@@ -1,10 +1,10 @@
-![Blood Playbook by Umer Amin Durrani. Learn Blood. Check the claims. 10 guides, 12 templates, tested on Blood v0.0.28.](assets/hero.jpg)
+![Blood Playbook by Umer Amin Durrani. Learn Blood. Check the claims. 10 guides, 12 templates, tested on Blood v0.0.30.](assets/hero.jpg)
 
 # Blood Playbook: learn the Blood programming language
 
 **A plain English guide to Blood, the new programming language from the OpenCode team. Tutorials, 12 templates that ran, and launch claims that were checked.**
 
-`Unofficial` · `Tested on Blood v0.0.28` · `31 December 2026` · `39 tests passing: 29 templates, 10 guides`
+`Unofficial` · `Tested on Blood v0.0.30` · `2 January 2027` · `39 tests passing: 29 templates, 10 guides`
 
 [![Blood tests](https://github.com/umeramin-durrani/blood-playbook/actions/workflows/tests.yml/badge.svg)](https://github.com/umeramin-durrani/blood-playbook/actions/workflows/tests.yml) Linux x86-64
 
@@ -79,8 +79,8 @@ blood test
 
 ## Honesty box
 
-- **Ran** means it compiled and its tests passed on Blood v0.0.28 on 31 December 2026, on Linux x86-64, Linux arm64 and macOS arm64 GitHub runners: templates 29 of 29, guides 10 of 10, login kit 9 of 9. [The run](https://github.com/umeramin-durrani/blood-playbook/actions/runs/52931512025). The details are in [TESTED.md](TESTED.md).
-- First run on Blood v0.0.25 on 27 December 2026. Blood v0.0.26 and v0.0.27 were read and summarised in [releases](releases/README.md) but never run here; the retest went straight to v0.0.28.
+- **Ran** means it compiled and its tests passed on Blood v0.0.30 on 2 January 2027, on Linux x86-64, Linux arm64 and macOS arm64 GitHub runners: templates 29 of 29, guides 10 of 10, login kit 9 of 9. [The run](https://github.com/umeramin-durrani/blood-playbook/actions/runs/53262703808). The details are in [TESTED.md](TESTED.md).
+- First run on Blood v0.0.25 on 27 December 2026, retested on v0.0.28 on 31 December 2026. Blood v0.0.26, v0.0.27 and v0.0.29 were read and summarised in [releases](releases/README.md) but never run here; the retests went straight to the newest release each time.
 - Each template had one bug planted in it, and the tests had to catch it. All twelve were caught.
 - Passing tests are evidence, not proof. Every template says what it leaves open.
 - Speed numbers always name who measured them, on which version. We have not tested speed ourselves, apart from one small check time.

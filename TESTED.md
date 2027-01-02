@@ -97,9 +97,11 @@ On 31 December 2026 the full test suite ran on Blood v0.0.28 on GitHub-hosted ru
 
 Earlier results above stay as history: the first machine and the 29 December runner rows were Blood v0.0.25, and the game and login kit were first run on v0.0.25 on 30 December. From 31 December, every **Ran** label in this playbook means v0.0.28. Blood v0.0.26 and v0.0.27 were read and summarised in [releases](releases/README.md) but never run here; the retest went straight to the newest, v0.0.28.
 
-## Blood v0.0.30, local run, CI pending
+## Blood v0.0.30 retest
 
-On 2 January 2027 the package pins moved from 0.0.28 to 0.0.30 and `blood pkg update` regenerated the templates lock. Locally on Linux x86-64 with Blood 0.0.30 the full suite passed: templates `picked=29 passed=29`, guides `picked=10 passed=10`, login kit `picked=9 passed=9`. Blood v0.0.29 was read and summarised in [releases](releases/README.md) but never run here. The three-system GitHub run for v0.0.30 is still pending, so **Ran** still means v0.0.28 until that run is green.
+On 2 January 2027 the package pins moved from 0.0.28 to 0.0.30 and `blood pkg update` regenerated the templates lock. Locally on Linux x86-64 with Blood 0.0.30 the full suite passed: templates `picked=29 passed=29`, guides `picked=10 passed=10`, login kit `picked=9 passed=9`. The same day the full suite ran on Blood v0.0.30 on GitHub-hosted runners, all three systems green: templates 29 of 29, guides 10 of 10 and the login kit 9 of 9 on `ubuntu-24.04`, `ubuntu-24.04-arm` and `macos-15`. [Run](https://github.com/umeramin-durrani/blood-playbook/actions/runs/53262703808)
+
+Blood v0.0.29 was read and summarised in [releases](releases/README.md) but never run here; the retest went straight to the newest, v0.0.30. From 2 January, every **Ran** label in this playbook means v0.0.30. Earlier results above stay as history: v0.0.25 first runs and the v0.0.28 retest on 31 December 2026.
 
 ## Never run here
 

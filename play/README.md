@@ -8,7 +8,7 @@ Unofficial. Blood is early pre-alpha and its cryptography is unaudited. Learn fr
 
 ## What was run
 
-First run on Blood v0.0.25, Linux x86-64, 30 December 2026. Retested on Blood v0.0.28 on 31 December 2026 on Linux x86-64, Linux arm64 and macOS arm64: templates 29 of 29, guides 10 of 10, login kit 9 of 9. [The run](https://github.com/umeramin-durrani/blood-playbook/actions/runs/52931512025). The game output shown was saved from the v0.0.25 runs.
+First run on Blood v0.0.25, Linux x86-64, 30 December 2026. Retested on Blood v0.0.28 on 31 December 2026, then on Blood v0.0.30 on 2 January 2027, both on Linux x86-64, Linux arm64 and macOS arm64: templates 29 of 29, guides 10 of 10, login kit 9 of 9. [The v0.0.30 run](https://github.com/umeramin-durrani/blood-playbook/actions/runs/53262703808). The game output shown was saved from the v0.0.25 runs.
 
 | What | Result |
 | --- | --- |
